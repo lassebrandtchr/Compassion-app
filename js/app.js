@@ -38,6 +38,7 @@ function route() {
   firstRoute = false;
 }
 function render() {
+  if (!firstRoute) player.close(); // afspilleren lukker ved sideskift; lyden fortsætter i mini-afspilleren
   cleanup.forEach(f => { try { f(); } catch (e) { /* */ } }); cleanup = [];
   const path = location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
   const hit = routes.find(([re]) => re.test(path));
@@ -63,12 +64,14 @@ function trackRow(t, queue) {
   </div>`;
 }
 function bindTracks(root = view) {
-  root.addEventListener('click', e => {
+  // Fjernes ved sideskift; ellers hober lytterne sig op på <main>, og ét tryk både starter og stopper lyden.
+  const onClick = e => {
     const pb = e.target.closest('[data-play]');
     if (pb) { const q = (pb.dataset.queue || '').split(',').map(trackById).filter(Boolean); player.play(trackById(pb.dataset.play), q); return; }
     const fb = e.target.closest('[data-fav]');
     if (fb) { const on = store.toggleFav(fb.dataset.fav); fb.classList.toggle('on', on); toast(on ? 'Gemt i favoritter' : 'Fjernet fra favoritter'); }
-  });
+  };
+  root.addEventListener('click', onClick); onLeave(() => root.removeEventListener('click', onClick));
   const upd = () => $$('.track', root).forEach(el => el.classList.toggle('now', player.current()?.id === el.dataset.t));
   addEventListener('playerstate', upd); onLeave(() => removeEventListener('playerstate', upd));
 }

@@ -1,6 +1,6 @@
 // Service worker: appen virker offline. Lydfiler fra andre sider caches ikke (de streames).
 // Hæv VERSION, når du ændrer filer, så brugerne får den nye udgave.
-const VERSION = 'tre-cirkler-v3';
+const VERSION = 'tre-cirkler-v4';
 const SHELL = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/util.js', 'js/store.js', 'js/content.js', 'js/player.js', 'js/circles.js', 'js/cards.js', 'content/actioncards.json',
   'content/meditations.json', 'content/courses.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
