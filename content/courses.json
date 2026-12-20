@@ -1,0 +1,125 @@
+{
+ "_note": "Forløb og lektioner. 'body' er enkel markdown (## overskrift, **fed**, *kursiv*, - liste, 1. liste). 'audio' er id'er fra meditations.json.",
+ "courses": [
+  {
+   "id": "kom-i-gang",
+   "title": "Kom godt i gang",
+   "subtitle": "Tre korte lektioner om de tre cirkler",
+   "color": "soothing",
+   "lessons": [
+    {
+     "id": "tre-systemer",
+     "title": "Dine tre følelsessystemer",
+     "minutes": 4,
+     "body": "## Tre systemer i én krop\nPsykologen Paul Gilbert beskriver tre følelsessystemer, som alle mennesker har. De arbejder hele tiden sammen, og ingen af dem er forkerte.\n\n- **Trussel** opdager fare og beskytter os. Det giver uro, angst, vrede og en krop, der er klar til kamp eller flugt.\n- **Drivkraft** får os til at søge mål, ressourcer og belønning. Det giver energi, lyst og fokus.\n- **Beroligelse** er hvile, tryghed og samhørighed. Det er her, vi kommer os og mærker, at vi er okay.\n\n## Hvorfor balance?\nHverdagen trækker ofte i trussel og drivkraft: travlhed, krav, bekymringer. Beroligelsessystemet får sjældnere opmærksomhed, men det kan trænes. Compassion — at møde lidelse med varme og et ønske om at lindre den — styrker netop beroligelsen.",
+     "reflection": "Hvilken af de tre cirkler fylder mest i din hverdag lige nu?",
+     "practice": "Lav dagens check-in i Cirkler og læg mærke til, hvordan størrelserne føles."
+    },
+    {
+     "id": "hvad-er-compassion",
+     "title": "Hvad er compassion?",
+     "minutes": 4,
+     "body": "## En definition\nCompassion er at blive opmærksom på sin egen eller andres lidelse — og mærke et ønske om at lindre den.\n\nDet handler om at:\n- anerkende, at lidelse er til stede\n- forstå, at lidelse er menneskeligt\n- forbinde sig med den, der lider\n- kunne rumme ubehagelige følelser\n- føle sig motiveret til at lindre\n\n## Compassion er ikke medlidenhed\nMedlidenhed ser ned på den, der lider. Compassion står ved siden af. Og den gælder også dig selv: den måde, du taler til dig selv på, når noget går galt, kan være hård eller venlig. Venlighed er ikke slaphed — det er det, der giver os mod til at prøve igen.",
+     "reflection": "Hvordan taler du til dig selv, når du laver en fejl? Hvordan ville du tale til en god ven i samme situation?",
+     "practice": "Prøv øvelsen Self-compassion-pause under Øvelser."
+    },
+    {
+     "id": "sma-skridt",
+     "title": "Små skridt hver dag",
+     "minutes": 3,
+     "body": "## Træning som en muskel\nCompassion kan trænes. Ligesom en muskel bliver den stærkere af små, regelmæssige gentagelser — ikke af én stor indsats.\n\n## Et forslag til en rytme\n- **Morgen:** et kort check-in i Cirkler (1 minut)\n- **I løbet af dagen:** én pause, fx 20 sekunders self-compassion-gestus eller tre rolige vejrtrækninger\n- **Aften:** en lydøvelse på 5–10 minutter, når du har tid\n\nDet vigtigste er ikke at gøre det perfekt, men at vende tilbage. Glemmer du en dag, så start bare igen — det er i sig selv en venlig handling.",
+     "reflection": "Hvornår på dagen passer det bedst for dig at tage et lille øjeblik?",
+     "practice": "Lav en påmindelse i kalenderen under Mig → Påmindelse."
+    }
+   ]
+  },
+  {
+   "id": "ctsp",
+   "title": "Compassion-træning i 6 sessioner",
+   "subtitle": "Med lydøvelser indtalt af Inge og Lone fra Videnssygehuset for Compassion",
+   "color": "drive",
+   "lessons": [
+    {
+     "id": "session-1",
+     "title": "Session 1 · Opmærksomhed og intention",
+     "minutes": 5,
+     "audio": [
+      "inge-ctsp-1-kort-aandedraetsmeditation",
+      "inge-ctsp-1-morgenintention",
+      "lone-ctsp-1-morgenintention",
+      "lone-ctsp-1-kort-aandedraetsmeditation"
+     ],
+     "body": "## At lande i nuet\nFørste skridt i compassion er opmærksomhed: at lægge mærke til, hvad der sker i dig lige nu, uden straks at dømme det. Åndedrættet er et godt anker, fordi det altid er med dig.\n\n## Intention\nEn intention er ikke et mål, men en retning. At sætte en venlig intention om morgenen — fx *i dag vil jeg møde mig selv og andre med lidt mere tålmodighed* — farver måden, vi møder dagen på.\n\n## Ugens øvelser\nLyt til den korte åndedrætsmeditation og morgenintentionen. Vælg den stemme, du synes bedst om.",
+     "reflection": "Hvilken intention vil du gerne tage med ind i denne uge?",
+     "practice": "Lyt til Morgenintention tre morgener i denne uge."
+    },
+    {
+     "id": "session-2",
+     "title": "Session 2 · Fokus og det stille vidne",
+     "minutes": 5,
+     "audio": [
+      "inge-ctsp-2-at-skifte-fokus",
+      "inge-ctsp-2-det-stille-vidne",
+      "inge-ctsp-2-ekstra-stop-oevelse",
+      "inge-ctsp-2-fodsaaleoevelsen",
+      "lone-ctsp-2-det-stille-vidne",
+      "lone-ctsp-2-fokusoevelse"
+     ],
+     "body": "## Opmærksomheden kan flyttes\nTankerne vandrer — det er det, de gør. Træningen ligger i at opdage det og venligt flytte fokus tilbage. Hver gang du gør det, styrker du evnen.\n\n## Det stille vidne\nVi kan øve os i at iagttage tanker og følelser, som skyer der driver forbi, i stedet for at blive revet med af dem. Det giver lidt afstand og dermed frihed til at vælge, hvordan vi vil reagere.\n\n## Korte øvelser til hverdagen\nSTOP-øvelsen og fodsåleøvelsen er små pauser, der kan bruges midt i en travl dag: mærk fødderne mod gulvet, tag en indånding, se hvad der er her.",
+     "reflection": "Hvornår i hverdagen bliver du oftest revet med — og hvad ville en STOP-pause kunne gøre der?",
+     "practice": "Brug STOP-øvelsen mindst én gang om dagen."
+    },
+    {
+     "id": "session-3",
+     "title": "Session 3 · Følelser",
+     "minutes": 4,
+     "audio": [
+      "inge-ctsp-3-meditation-paa-foelelser",
+      "lone-ctsp-3-meditation-paa-foelelser"
+     ],
+     "body": "## Følelser er budbringere\nSvære følelser som frygt, vrede og sorg er ikke fejl. De fortæller os, at noget er vigtigt. Når vi skubber dem væk, bliver de ofte stærkere.\n\n## At give plads\nI meditationen på følelser øver du at mærke, hvor en følelse sidder i kroppen, give den et navn og lade den være der — med lidt nysgerrighed og venlighed. *Det her er vrede. Det er okay, at den er her lige nu.*",
+     "reflection": "Hvilken følelse har fyldt mest den seneste uge? Hvor mærkede du den i kroppen?",
+     "practice": "Når en stærk følelse dukker op, så prøv at navngive den stille for dig selv."
+    },
+    {
+     "id": "session-4",
+     "title": "Session 4 · Kærlig venlighed",
+     "minutes": 5,
+     "audio": [
+      "inge-ctsp-4-20-sekunders-self-compassion-gestus",
+      "inge-ctsp-4-kaerlig-venlighed-for-en-du-holder-af-og-for-dig-selv",
+      "lone-ctsp-4-mikropraksis-i-self-compassion",
+      "lone-ctsp-4-kaerlig-venlighed-for-en-du-holder-af-og-for-dig-selv"
+     ],
+     "body": "## At ønske godt\nKærlig venlighed er en gammel øvelse, hvor man stille gentager gode ønsker: *Må du være tryg. Må du have det godt. Må du være fri for lidelse.* Først for en, man holder af — det er ofte lettest — og derefter for sig selv.\n\n## Små gestus virker\nKroppen reagerer på varm berøring. En hånd på hjertet eller på kinden i 20 sekunder kan berolige nervesystemet. Det lyder enkelt, og det er det — prøv det.",
+     "reflection": "Hvordan var det at ønske dig selv noget godt, sammenlignet med at ønske det for en anden?",
+     "practice": "Brug 20 sekunders self-compassion-gestus, når du mærker uro."
+    },
+    {
+     "id": "session-5",
+     "title": "Session 5 · Self-compassion i tre faser",
+     "minutes": 5,
+     "audio": [
+      "inge-ctsp-5-self-compassion-i-3-faser",
+      "lone-ctsp-5-self-compassion-i-3-faser"
+     ],
+     "body": "## Tre komponenter\nForskeren Kristin Neff beskriver self-compassion som tre dele:\n1. **Mindfulness:** at se, at noget er svært — uden at overdrive eller fortrænge det.\n2. **Fælles menneskelighed:** at huske, at alle mennesker kæmper. Du er ikke alene.\n3. **Venlighed:** at møde dig selv med varme i stedet for kritik.\n\n## En pause i tre trin\n*Det her er et svært øjeblik. Svære øjeblikke er en del af livet. Må jeg være venlig mod mig selv.*\nDu finder også øvelsen som en guidet pause under Øvelser.",
+     "reflection": "Hvilken af de tre dele er sværest for dig?",
+     "practice": "Brug Self-compassion-pausen næste gang noget går skævt."
+    },
+    {
+     "id": "session-6",
+     "title": "Session 6 · Indre balance",
+     "minutes": 4,
+     "audio": [
+      "inge-ctsp-6-indre-balance",
+      "lone-ctsp-6-indre-balance-for-sundhedsprofessionelle"
+     ],
+     "body": "## Balance i at give omsorg\nNår man passer på andre — som sundhedsprofessionel, pårørende eller forælder — kan man ikke altid ændre det, der sker. Indre balance (ligevægt) handler om at give omsorg helhjertet og samtidig acceptere, at vi ikke har kontrol over alt.\n\n## At give og modtage\nEn nyttig tanke: *Jeg trækker vejret ind for mig selv, og ud for den anden.* Omsorg er ikke kun noget, vi giver; vi har også selv brug for at modtage den.\n\n## Videre herfra\nDu har nu været igennem alle seks sessioner. Gå gerne tilbage til de øvelser, der gav mest mening for dig, og fortsæt med dagens check-in.",
+     "reflection": "Hvad vil du tage med dig videre fra forløbet?",
+     "practice": "Vælg én lydøvelse, du vil fortsætte med fast."
+    }
+   ]
+  }
+ ]
+}

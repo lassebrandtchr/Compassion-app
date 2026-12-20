@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Tre cirkler</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+.wrap{padding-bottom:60px}
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs2 button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.tabs2 [aria-selected=true]{background:var(--btn);color:var(--btnink)}
+.pane{display:grid;gap:14px}
+.form label{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.status{font-size:14px;color:var(--mute);min-height:20px}
+.ok{color:var(--soothing2)}.err{color:var(--threat2)}
+.tlist{display:grid;gap:8px}
+.titem{display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.titem header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.titem small{color:var(--mute)}
+.titem textarea{min-height:64px}
+.confirm{border:2px solid var(--drive)}
+.preview{padding:14px;border-radius:14px;background:var(--bg);border:1px dashed var(--line)}
+.checks{display:grid;gap:4px;max-height:220px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:12px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:500}
+.checks input{width:auto}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="./">‹ Til appen</a>
+  <h1>Administration</h1>
+  <p class="muted">Læg lydfiler og lektioner op til alle brugere. Ændringer gemmes direkte i appens GitHub-repo og er synlige for brugerne efter et minut eller to.</p>
+
+  <section class="card form" id="conn">
+    <h2 style="margin-top:0">Forbindelse til GitHub</h2>
+    <div class="two"><label>Ejer (bruger eller organisation)<input id="owner" placeholder="fx lassesylvester"></label><label>Repo<input id="repo" placeholder="fx tre-cirkler"></label></div>
+    <label>Gren<input id="branch" value="main"></label>
+    <label>Adgangsnøgle (fine-grained token)<input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <p class="muted" style="font-size:14px;margin:0">Lav nøglen på github.com → Settings → Developer settings → Fine-grained tokens, kun for dette repo, med <b>Contents: Read and write</b>. Nøglen gemmes kun i denne browser. Brug ikke admin på en delt computer.</p>
+    <div class="row"><button class="primary" id="connect">Forbind</button><button class="ghost" id="forget">Glem nøglen</button></div>
+    <p class="status" id="cstatus"></p>
+  </section>
+
+  <div id="work" hidden>
+    <div class="tabs2" role="tablist">
+      <button data-p="up" aria-selected="true">Upload lydfil</button>
+      <button data-p="tracks" aria-selected="false">Rediger lydfiler</button>
+      <button data-p="lesson" aria-selected="false">Ny lektion</button>
+    </div>
+
+    <section class="pane" id="p-up">
+      <div class="card form">
+        <label>Lydfil (mp3 eller m4a)<input type="file" id="ufile" accept="audio/*"></label>
+        <label>Titel<input id="utitle" placeholder="fx Kort åndedrætsmeditation"></label>
+        <div class="two">
+          <label>Indtalt af<input id="uspeaker" placeholder="fx Inge"></label>
+          <label>Stemme/farve<select id="uvoice"><option value="inge">Inge (grøn)</option><option value="lone">Lone (blå)</option><option value="andet">Anden (rød)</option></select></label>
+        </div>
+        <label>Session (0 = ingen)<input id="usession" type="number" min="0" max="20" value="0"></label>
+        <label>Kort beskrivelse<textarea id="udesc" placeholder="Hvad handler øvelsen om? Hvor lang er den? Én til to sætninger."></textarea></label>
+        <button class="primary" id="ugo">Upload til appen</button>
+        <p class="status" id="ustatus"></p>
+      </div>
+    </section>
+
+    <section class="pane" id="p-tracks" hidden>
+      <p class="muted">Ret titler og beskrivelser, og tryk Gem ændringer nederst. Fjern-knappen tager lydfilen ud af appen.</p>
+      <div class="tlist" id="tlist"></div>
+      <button class="primary" id="tsave">Gem ændringer</button>
+      <p class="status" id="tstatus"></p>
+    </section>
+
+    <section class="pane" id="p-lesson" hidden>
+      <div class="card form">
+        <label>Forløb<select id="lcourse"></select></label>
+        <div id="newcourse" class="two" hidden><label>Nyt forløbs titel<input id="nctitle"></label><label>Undertitel<input id="ncsub"></label></div>
+        <label>Lektionens titel<input id="ltitle" placeholder="fx Session 7 · Taknemmelighed"></label>
+        <label>Læsetid (minutter)<input id="lmin" type="number" min="1" max="60" value="4"></label>
+        <label>Tekst <small>## overskrift · **fed** · *kursiv* · - punkt</small><textarea id="lbody" class="tall"></textarea></label>
+        <div class="preview prose" id="lprev"><p class="muted">Forhåndsvisning vises her.</p></div>
+        <label>Lydøvelser til lektionen</label><div class="checks" id="laudio"></div>
+        <label>Refleksionsspørgsmål<input id="lrefl"></label>
+        <label>Øvelse til hverdagen<input id="lprac"></label>
+        <button class="primary" id="lgo">Udgiv lektion</button>
+        <p class="status" id="lstatus"></p>
+      </div>
+    </section>
+
+    <section class="card confirm" id="confirm" hidden>
+      <b>Bekræft ændringen</b>
+      <p id="cmsg"></p>
+      <div class="row"><button class="primary" id="cyes">Ja, gem i repoet</button><button class="ghost" id="cno">Annullér</button></div>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

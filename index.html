@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tre cirkler</title>
+<meta name="description" content="Træning i compassion: daglige check-ins med de tre cirkler, guidede lydøvelser, forløb og små øvelser til hverdagen.">
+<meta name="theme-color" content="#f7f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1925" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tre cirkler">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="splash" class="splash" aria-hidden="true"><svg viewBox="0 0 400 380"><circle cx="122" cy="120" r="70" class="c-drive"/><circle cx="278" cy="120" r="70" class="c-soothing"/><circle cx="200" cy="262" r="70" class="c-threat"/></svg></div>
+<main id="view" class="wrap" tabindex="-1"></main>
+<div id="player-root"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="tabs" aria-label="Hovedmenu"><a class="brand" href="#/" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 400 380"><circle cx="122" cy="120" r="78" class="c-drive"/><circle cx="278" cy="120" r="78" class="c-soothing"/><circle cx="200" cy="262" r="78" class="c-threat"/></svg>Tre cirkler</a><div>
+  <a href="#/" data-sec="hjem"><svg viewBox="0 0 26 26"><path d="M4 12l9-7.5 9 7.5M6.5 10.5V21h13V10.5"/></svg>I dag</a>
+  <a href="#/cirkler" data-sec="cirkler"><svg viewBox="0 0 26 26"><circle cx="8" cy="9" r="4.5"/><circle cx="18" cy="9" r="4.5"/><circle cx="13" cy="18" r="4.5"/></svg>Cirkler</a>
+  <a href="#/lyt" data-sec="lyt"><svg viewBox="0 0 26 26"><path d="M5 16v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="15" width="4.5" height="7" rx="2"/><rect x="18" y="15" width="4.5" height="7" rx="2"/></svg>Lyt</a>
+  <a href="#/forloeb" data-sec="forloeb"><svg viewBox="0 0 26 26"><path d="M4 6.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0zM13 6.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0z"/></svg>Forløb</a>
+  <a href="#/oevelser" data-sec="oevelser"><svg viewBox="0 0 26 26"><path d="M13 22c-5-2-8-6-8-11 3 0 6 1 8 4 2-3 5-4 8-4 0 5-3 9-8 11z"/><path d="M13 15V8"/></svg>Øvelser</a>
+  <a href="#/mig" data-sec="mig" class="side-only"><svg viewBox="0 0 26 26"><circle cx="13" cy="9.5" r="4.5"/><path d="M5 22a8 8 0 0 1 16 0"/></svg>Mig</a>
+</div></nav>
+<noscript><p style="padding:20px">Appen kræver JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

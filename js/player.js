@@ -1,0 +1,167 @@
+// Lydafspiller: mini-afspiller over menuen og en fuld afspiller, der glider op.
+import { $, esc, fmtTime, toast, today } from './util.js';
+import * as store from './store.js';
+import { trackById, VOICES } from './content.js';
+
+const audio = new Audio();
+audio.preload = 'metadata';
+let cur = null, queue = [], lastT = 0, saveTick = 0, sleepAt = 0, sleepIdx = 0, objUrl = null;
+const SPEEDS = [1, 1.25, 0.8], SLEEP = [0, 15, 30, 45];
+let speedIdx = 0;
+
+export const voiceColor = v => v === 'inge' ? 'soothing' : v === 'lone' ? 'drive' : 'threat';
+export function cover(t, cls = 'cover') {
+  return `<span class="${cls}" data-c="${voiceColor(t.voice)}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+}
+const tag = t => t.local ? 'Mine lydfiler' : `${t.session ? 'Session ' + t.session + ' · ' : ''}${esc(VOICES[t.voice] ? t.speaker : t.speaker)}`;
+
+function build() {
+  const root = $('#player-root');
+  root.innerHTML = `
+  <div class="mini" id="mini" hidden>
+    <div class="mini-bar"><i id="mini-prog"></i></div>
+    <button class="mini-open" id="mini-open" aria-label="Åbn afspiller"><span id="mini-cover"></span><span class="mini-txt"><b id="mini-title"></b><small id="mini-sub"></small></span></button>
+    <button class="mini-play" id="mini-play" aria-label="Afspil">${icon('play')}</button>
+  </div>
+  <section class="sheet" id="sheet" aria-hidden="true" aria-label="Afspiller" role="dialog">
+    <div class="sheet-in">
+      <div class="sheet-top"><button class="icon-btn" id="sh-close" aria-label="Luk afspiller">${icon('down')}</button><span id="sh-tag"></span><button class="icon-btn" id="sh-fav" aria-label="Favorit">${icon('heart')}</button></div>
+      <div class="orb-wrap" id="orb"><div class="orb-ring r1"></div><div class="orb-ring r2"></div><div class="orb-ring r3"></div><div class="orb-core"></div></div>
+      <h2 class="sh-title" id="sh-title"></h2>
+      <p class="sh-desc" id="sh-desc"></p>
+      <div class="scrub"><input type="range" id="sh-seek" min="0" max="1000" value="0" aria-label="Position i lydfilen"><div class="times"><span id="sh-cur">0:00</span><span id="sh-dur">–:––</span></div></div>
+      <div class="controls">
+        <button class="ctl small" id="sh-speed" aria-label="Hastighed">1×</button>
+        <button class="ctl" id="sh-back" aria-label="15 sekunder tilbage">${icon('back15')}</button>
+        <button class="ctl big" id="sh-play" aria-label="Afspil">${icon('play')}</button>
+        <button class="ctl" id="sh-fwd" aria-label="15 sekunder frem">${icon('fwd15')}</button>
+        <button class="ctl small" id="sh-sleep" aria-label="Sluk automatisk">${icon('moon')}</button>
+      </div>
+      <p class="sleep-note" id="sh-sleepnote"></p>
+      <div class="sh-queue" id="sh-queue"></div>
+      <p class="credit" id="sh-credit"></p>
+    </div>
+  </section>`;
+  $('#mini-open').onclick = open;
+  $('#mini-play').onclick = toggle;
+  $('#sh-close').onclick = close;
+  $('#sh-play').onclick = toggle;
+  $('#sh-back').onclick = () => skip(-15);
+  $('#sh-fwd').onclick = () => skip(15);
+  $('#sh-speed').onclick = () => { speedIdx = (speedIdx + 1) % SPEEDS.length; audio.playbackRate = SPEEDS[speedIdx]; $('#sh-speed').textContent = String(SPEEDS[speedIdx]).replace('.', ',') + '×'; };
+  $('#sh-sleep').onclick = () => {
+    sleepIdx = (sleepIdx + 1) % SLEEP.length; sleepAt = SLEEP[sleepIdx] ? Date.now() + SLEEP[sleepIdx] * 60000 : 0;
+    $('#sh-sleep').classList.toggle('on', !!sleepAt);
+    $('#sh-sleepnote').textContent = sleepAt ? `Afspilleren stopper om ${SLEEP[sleepIdx]} minutter` : '';
+  };
+  $('#sh-fav').onclick = () => { if (cur) { const f = store.toggleFav(cur.id); $('#sh-fav').classList.toggle('on', f); toast(f ? 'Gemt i favoritter' : 'Fjernet fra favoritter'); dispatchEvent(new Event('favs')); } };
+  const seek = $('#sh-seek');
+  seek.addEventListener('input', () => { if (audio.duration) { audio.currentTime = seek.value / 1000 * audio.duration; paint(); } });
+  $('#sheet').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) play(trackById(b.dataset.q), queue); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $('#sheet').classList.contains('open')) close(); });
+  // Swipe ned for at lukke
+  let y0 = null; const sh = $('#sheet');
+  sh.addEventListener('touchstart', e => { y0 = sh.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  sh.addEventListener('touchend', e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 110) close(); y0 = null; });
+}
+
+function icon(n) {
+  const p = {
+    play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',
+    pause: '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>',
+    down: '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="var(--fill,none)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    back15: '<path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" font-family="system-ui">15</text>',
+    fwd15: '<path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor" font-family="system-ui">15</text>',
+    moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+  }[n];
+  return `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${p}</svg>`;
+}
+
+export async function play(t, q = []) {
+  if (!t) return;
+  if (cur && cur.id === t.id) { toggle(); open(); return; }
+  cur = t; queue = q.length ? q : [t];
+  if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = null; }
+  let src = t.url;
+  if (t.local) { src = objUrl = await store.localAudioUrl(t.id); if (!src) { toast('Lydfilen findes ikke længere'); return; } }
+  audio.src = src;
+  audio.playbackRate = SPEEDS[speedIdx];
+  const p = store.getProgress(t.id);
+  audio.addEventListener('loadedmetadata', () => {
+    if (p && p.pos > 10 && !p.done && audio.duration && p.pos < audio.duration - 10) { audio.currentTime = p.pos; toast(`Fortsætter fra ${fmtTime(p.pos)}`); }
+    store.setProgress(t.id, { dur: audio.duration });
+  }, { once: true });
+  audio.play().catch(() => {});
+  store.setProgress(t.id, { pos: p?.pos || 0 });
+  fill(); open(); media();
+}
+
+export function toggle() { if (!cur) return; audio.paused ? audio.play().catch(() => toast('Kunne ikke afspille lyden')) : audio.pause(); }
+function skip(s) { if (audio.duration) audio.currentTime = Math.max(0, Math.min(audio.duration - 0.5, audio.currentTime + s)); }
+export function open() { if (!cur) return; const s = $('#sheet'); s.classList.add('open'); s.setAttribute('aria-hidden', 'false'); document.body.classList.add('sheet-open'); $('#sh-close').focus({ preventScroll: true }); }
+export function close() { const s = $('#sheet'); s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sheet-open'); }
+export const current = () => cur;
+export const isPlaying = () => !!cur && !audio.paused;
+
+function fill() {
+  const t = cur;
+  $('#mini').hidden = false; document.body.classList.add('has-mini');
+  $('#mini-cover').innerHTML = cover(t, 'cover sm');
+  $('#mini-title').textContent = t.title; $('#mini-sub').innerHTML = tag(t);
+  $('#sh-tag').innerHTML = tag(t); $('#sh-title').textContent = t.title;
+  $('#sh-desc').textContent = t.description || '';
+  $('#orb').dataset.c = voiceColor(t.voice);
+  $('#sh-fav').classList.toggle('on', store.isFav(t.id));
+  $('#sh-credit').innerHTML = t.local ? 'Gemt på denne enhed.' : `Indtalt af ${esc(t.speaker)}. ${esc(t.source || '')}`;
+  $('#sh-queue').innerHTML = queue.length > 1 ? `<h3>Næste</h3>${queue.map(x => `<button class="q-item${x.id === t.id ? ' on' : ''}" data-q="${esc(x.id)}">${cover(x, 'cover xs')}<span><b>${esc(x.title)}</b><small>${tag(x)}</small></span></button>`).join('')}` : '';
+  paint(); state();
+}
+function paint() {
+  const d = audio.duration, c = audio.currentTime;
+  const pct = d ? c / d : 0;
+  $('#mini-prog').style.width = (pct * 100).toFixed(2) + '%';
+  const seek = $('#sh-seek');
+  if (document.activeElement !== seek) seek.value = Math.round(pct * 1000);
+  seek.style.setProperty('--p', (pct * 100).toFixed(2) + '%');
+  $('#sh-cur').textContent = fmtTime(c);
+  $('#sh-dur').textContent = d && isFinite(d) ? '-' + fmtTime(d - c) : '–:––';
+}
+function state() {
+  const playing = !audio.paused;
+  $('#sh-play').innerHTML = icon(playing ? 'pause' : 'play'); $('#mini-play').innerHTML = icon(playing ? 'pause' : 'play');
+  $('#sh-play').setAttribute('aria-label', playing ? 'Pause' : 'Afspil'); $('#mini-play').setAttribute('aria-label', playing ? 'Pause' : 'Afspil');
+  $('#orb').classList.toggle('playing', playing); $('#mini').classList.toggle('playing', playing);
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+  dispatchEvent(new Event('playerstate'));
+}
+function media() {
+  if (!('mediaSession' in navigator) || !cur) return;
+  navigator.mediaSession.metadata = new MediaMetadata({ title: cur.title, artist: cur.speaker, album: 'Tre cirkler · Compassion', artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+  const h = { play: () => audio.play(), pause: () => audio.pause(), seekbackward: () => skip(-15), seekforward: () => skip(15) };
+  for (const [k, f] of Object.entries(h)) { try { navigator.mediaSession.setActionHandler(k, f); } catch (e) { /* */ } }
+}
+
+audio.addEventListener('play', () => { lastT = audio.currentTime; state(); });
+audio.addEventListener('pause', () => { state(); if (cur) store.setProgress(cur.id, { pos: audio.currentTime }); });
+audio.addEventListener('timeupdate', () => {
+  paint();
+  if (!cur || audio.paused) return;
+  const dt = audio.currentTime - lastT; lastT = audio.currentTime;
+  if (dt > 0 && dt < 2) { store.addListen(dt / audio.playbackRate); }
+  if (++saveTick % 20 === 0) store.setProgress(cur.id, { pos: audio.currentTime, day: today() });
+  if (audio.duration && audio.currentTime / audio.duration > 0.95) store.setProgress(cur.id, { done: true });
+  if (sleepAt && Date.now() > sleepAt) { audio.pause(); sleepAt = 0; sleepIdx = 0; $('#sh-sleep').classList.remove('on'); $('#sh-sleepnote').textContent = 'Sov godt.'; }
+});
+audio.addEventListener('ended', () => {
+  if (!cur) return;
+  store.setProgress(cur.id, { pos: 0, done: true });
+  const i = queue.findIndex(x => x.id === cur.id);
+  state();
+  toast('Godt gået. Tag et øjeblik, før du går videre.');
+});
+audio.addEventListener('error', () => { if (cur) toast('Lydfilen kunne ikke hentes. Tjek din internetforbindelse.'); state(); });
+audio.addEventListener('waiting', () => $('#orb')?.classList.add('loading'));
+audio.addEventListener('playing', () => $('#orb')?.classList.remove('loading'));
+
+build();

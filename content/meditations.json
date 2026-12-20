@@ -1,0 +1,226 @@
+{
+ "_note": "Lydfiler. Tilføj egne filer i /audio og en post her (eller brug admin.html). 'url' kan være en relativ sti som audio/min-fil.mp3.",
+ "sourcePage": "https://esbjerggrindstedsygehus.dk/uddannelse/videreuddannelse-for-medarbejdere-og-karriereveje/generelt-for-alle-medarbejdere/compassion",
+ "tracks": [
+  {
+   "id": "inge-ctsp-1-kort-aandedraetsmeditation",
+   "title": "Kort åndedrætsmeditation",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 1,
+   "url": "https://esbjerggrindstedsygehus.dk/media/dayadhzh/ctsp-1-kort-a-ndedr%C3%A6tsmeditation-indtalt-af-inge.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "inge-ctsp-1-morgenintention",
+   "title": "Morgenintention",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 1,
+   "url": "https://esbjerggrindstedsygehus.dk/media/nl5ciwav/ctsp-1-morgenintention-indtalt-af-inge.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "inge-ctsp-2-at-skifte-fokus",
+   "title": "At skifte fokus",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 2,
+   "url": "https://esbjerggrindstedsygehus.dk/media/fvskrbkq/ctsp-2-at-skifte-fokus-indtalt-af-inge.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "inge-ctsp-2-det-stille-vidne",
+   "title": "Det stille vidne",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 2,
+   "url": "https://esbjerggrindstedsygehus.dk/media/5wkpqdqn/ctsp-2-det-stille-vidne-indtalt-af-inge.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "inge-ctsp-2-ekstra-stop-oevelse",
+   "title": "Ekstra STOP-øvelse",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 2,
+   "url": "https://esbjerggrindstedsygehus.dk/media/njdftb2h/ctsp-2-ekstra-stop-%C3%B8velse.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "inge-ctsp-2-fodsaaleoevelsen",
+   "title": "Fodsåleøvelsen",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 2,
+   "url": "https://esbjerggrindstedsygehus.dk/media/yk3agjap/ctsp-2-fodsa-le%C3%B8velsen-indtalt-af-inge.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "inge-ctsp-3-meditation-paa-foelelser",
+   "title": "Meditation på følelser",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 3,
+   "url": "https://esbjerggrindstedsygehus.dk/media/1hgnscvn/ctsp-3-meditation-pa-f%C3%B8lelser-indtalt-af-inge.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "inge-ctsp-4-20-sekunders-self-compassion-gestus",
+   "title": "20 sekunders self-compassion-gestus",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 4,
+   "url": "https://esbjerggrindstedsygehus.dk/media/zdjnmhnh/ctsp-4-20-sekunders-self-compassion-gestus.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "inge-ctsp-4-kaerlig-venlighed-for-en-du-holder-af-og-for-dig-selv",
+   "title": "Kærlig venlighed for en du holder af og for dig selv",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 4,
+   "url": "https://esbjerggrindstedsygehus.dk/media/idobdtsv/ctsp-4-k%C3%A6rlig-venlighed-for-en-du-holder-af-og-for-dig-selv-indtalt-af-inge.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "inge-ctsp-5-self-compassion-i-3-faser",
+   "title": "Self-compassion i 3 faser",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 5,
+   "url": "https://esbjerggrindstedsygehus.dk/media/b1edh2xp/ctsp-5-self-compassion-3-faser-indtalt-af-inge.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "inge-ctsp-6-indre-balance",
+   "title": "Indre balance",
+   "speaker": "Inge",
+   "voice": "inge",
+   "session": 6,
+   "url": "https://esbjerggrindstedsygehus.dk/media/5oyfojuk/ctsp-6-indre-balance-indtalt-af-inge.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "lone-ctsp-1-morgenintention",
+   "title": "Morgenintention",
+   "speaker": "Lone B. Svenningsen",
+   "voice": "lone",
+   "session": 1,
+   "url": "https://esbjerggrindstedsygehus.dk/media/q1ynd3na/ctsp-1-morgenintention-af-lone-svenningsen.mp3",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "lone-ctsp-1-kort-aandedraetsmeditation",
+   "title": "Kort åndedrætsmeditation",
+   "speaker": "Lone B. Svenningsen",
+   "voice": "lone",
+   "session": 1,
+   "url": "https://esbjerggrindstedsygehus.dk/media/qagjjcz3/ctsp-1-kort-a-ndedr%C3%A6tsmeditation-9-min-indtalt-af-lone-b-svenningsen.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "lone-ctsp-2-det-stille-vidne",
+   "title": "Det stille vidne",
+   "speaker": "Lone B. Svenningsen",
+   "voice": "lone",
+   "session": 2,
+   "url": "https://esbjerggrindstedsygehus.dk/media/pkadseje/ctsp-2-det-stille-vidne-10-min-indtalt-af-lone-b-svenningsen.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "lone-ctsp-2-fokusoevelse",
+   "title": "Fokusøvelse",
+   "speaker": "Lone B. Svenningsen",
+   "voice": "lone",
+   "session": 2,
+   "url": "https://esbjerggrindstedsygehus.dk/media/nqrfd403/ctsp-2-fokus-%C3%B8velse.mp3",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "lone-ctsp-3-meditation-paa-foelelser",
+   "title": "Meditation på følelser",
+   "speaker": "Lone B. Svenningsen",
+   "voice": "lone",
+   "session": 3,
+   "url": "https://esbjerggrindstedsygehus.dk/media/gzdo0n1z/ctsp-3-meditation-pa-f%C3%B8lelser-9-min-indtalt-af-lone-b-svenningsen-session-3.mp3",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "lone-ctsp-4-mikropraksis-i-self-compassion",
+   "title": "Mikropraksis i self-compassion",
+   "speaker": "Lone B. Svenningsen",
+   "voice": "lone",
+   "session": 4,
+   "url": "https://esbjerggrindstedsygehus.dk/media/ykbgei53/ctsp-4-mikropraksis-i-self-compassion.m4a",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "lone-ctsp-4-kaerlig-venlighed-for-en-du-holder-af-og-for-dig-selv",
+   "title": "Kærlig venlighed for en du holder af og for dig selv",
+   "speaker": "Lone B. Svenningsen",
+   "voice": "lone",
+   "session": 4,
+   "url": "https://esbjerggrindstedsygehus.dk/media/wuxbohwg/ctsp-4_k%C3%A6rlig-venligehed-for-en-du-holder-af-og-for-dig-selv.mp3",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "lone-ctsp-5-self-compassion-i-3-faser",
+   "title": "Self-compassion i 3 faser",
+   "speaker": "Lone B. Svenningsen",
+   "voice": "lone",
+   "session": 5,
+   "url": "https://esbjerggrindstedsygehus.dk/media/5bnfrayl/ctsp-5-self-compassion-3-faser.mp3",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  },
+  {
+   "id": "lone-ctsp-6-indre-balance-for-sundhedsprofessionelle",
+   "title": "Indre balance for sundhedsprofessionelle",
+   "speaker": "Lone B. Svenningsen",
+   "voice": "lone",
+   "session": 6,
+   "url": "https://esbjerggrindstedsygehus.dk/media/dy0o0yv5/ctsp-6-indre-balance-for-sundhedsprofessionelle.mp3",
+   "description": "",
+   "minutes": null,
+   "source": "Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus"
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "_note": "Action Cards fra Videnssygehuset for Compassion (CTSP). Steps understøtter **fed**. 'audio' er et ord fra lydfilens titel; 'try' er en side i appen.",
+ "source": "Action Cards (CTSP), Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus",
+ "folders": [
+  {
+   "id": "ro",
+   "title": "Ro i kroppen",
+   "sub": "Når du har brug for at lande",
+   "color": "soothing"
+  },
+  {
+   "id": "venlig",
+   "title": "Venlighed mod dig selv",
+   "sub": "Når noget er svært",
+   "color": "threat"
+  },
+  {
+   "id": "retning",
+   "title": "Retning og glæde",
+   "sub": "Til morgenen og dagen",
+   "color": "drive"
+  },
+  {
+   "id": "sammen",
+   "title": "Sammen med andre",
+   "sub": "Venlighed og nærvær",
+   "color": "mix"
+  }
+ ],
+ "cards": [
+  {
+   "id": "3-dybe",
+   "folder": "ro",
+   "title": "3 dybe vejrtrækninger",
+   "when": [
+    "Ved overgange",
+    "Ved behov for ro og overblik"
+   ],
+   "steps": [
+    "Tag 3 dybe vejrtrækninger.",
+    "Udåndingen skal være længere end indåndingen.",
+    "Tæl til 5 på indånding.",
+    "Tæl til 7 på udånding."
+   ],
+   "intention": "At komme i det beroligende system. At stimulere parasympaticus/nervus vagus.",
+   "try": "#/oevelser/vejrtraekning",
+   "credit": "Udarbejdet af overlæge Lone B. Svenningsen & Helle L. Lisle"
+  },
+  {
+   "id": "fodsaale",
+   "folder": "ro",
+   "title": "Fodsåleøvelsen",
+   "when": [
+    "Ved behov for ro",
+    "Når du er presset eller overvældet",
+    "Når du alligevel bevæger dig fra et sted til et andet"
+   ],
+   "steps": [
+    "Fokusér på, hvordan dine fodsåler mærkes i dine sko eller på gulvet.",
+    "Mærk ændringerne i dine fodsåler, når du vipper med fødderne eller går.",
+    "Når du bemærker, at din opmærksomhed er vandret væk, bringer du den venligt tilbage til dine fodsåler.",
+    "Hvis du ønsker det, kan du begynde at gå langsomt og lægge mærke til de skiftende fornemmelser i dine fodsåler."
+   ],
+   "intention": "At forankre opmærksomheden i nuet. At flytte opmærksomheden fra hovedet og tankerne og ned i kroppen.",
+   "audio": "fodsåle",
+   "credit": "Udarbejdet af overlæge Lone B. Svenningsen & Helle L. Lisle"
+  },
+  {
+   "id": "stop",
+   "folder": "ro",
+   "title": "STOP-øvelsen",
+   "when": [
+    "Ved behov for ro og overblik",
+    "Når du føler dig overvældet",
+    "Før en samtale eller vigtig beslutning"
+   ],
+   "steps": [
+    "Stop op.",
+    "Tag 3 dybe vejrtrækninger.",
+    "Vend din opmærksomhed indad, og registrér venligt dine tanker, følelser og kropsfornemmelser.",
+    "Invitér lidt afspænding og blødhed ind i din krop og i dit sind.",
+    "Fortsæt med dine gøremål."
+   ],
+   "intention": "At få en lille pause. At opnå ro og klarhed. At regulere din indre tilstand.",
+   "try": "#/oevelser/stop",
+   "credit": "Udarbejdet af overlæge Lone B. Svenningsen & Helle L. Lisle"
+  },
+  {
+   "id": "self-compassion",
+   "folder": "venlig",
+   "title": "Self-compassion",
+   "when": [
+    "Ved udfordrende og svære følelser",
+    "Når du har brug for støtte"
+   ],
+   "steps": [
+    "**Sæt navn på følelsen:** “Name it and you can tame it.”",
+    "**Find og mærk følelsen i kroppen:** “Feel it and you can heal it.”",
+    "**Fælles menneskelighed:** Udvid din opmærksomhed til bevidstheden om, at der er flere mennesker i verden, der føler det samme som dig. Du er ikke alene."
+   ],
+   "intention": "At invitere venlighed og self-compassion ind i svære situationer. At støtte os selv, når noget er svært.",
+   "try": "#/oevelser/pause",
+   "credit": "Udarbejdet af overlæge Lone B. Svenningsen & Helle L. Lisle"
+  },
+  {
+   "id": "20-sekunder",
+   "folder": "venlig",
+   "title": "20 sekunder",
+   "when": [
+    "Hver dag"
+   ],
+   "lead": "Giv dig selv en kort pause hver dag til at udøve self-compassion.",
+   "steps": [
+    "Genkald en stressende eller ubehagelig situation.",
+    "Udfør en self-compassion-berøring, og fokusér på at sende venlighed og omsorg til dig selv gennem berøringen.",
+    "Ved at træne denne self-compassion-gestus i bare 20 sekunder dagligt i en måned kan du styrke din indre ro og evne til at håndtere svære følelser."
+   ],
+   "intention": "At være nærværende og støttende over for dig selv.",
+   "duration": "20 sekunder",
+   "back": {
+    "title": "Eksempler på self-compassion-berøring",
+    "touches": [
+     "Kram dig selv",
+     "Hænder over hjertet",
+     "Hold om dit ansigt",
+     "En knyttet hånd og en flad hånd over hjertet"
+    ],
+    "note": "Vi er alle forskellige, så vælg den form for støttende berøring, der føles mest naturlig for dig. Det vigtigste er intentionen."
+   },
+   "try": "#/oevelser/gestus",
+   "credit": "Udarbejdet af overlæge Lone B. Svenningsen"
+  },
+  {
+   "id": "indre-balance",
+   "folder": "venlig",
+   "title": "Indre balance",
+   "when": [
+    "“On the spot”",
+    "Når du føler dig drænet, magtesløs eller overvældet"
+   ],
+   "steps": [
+    "Bring kontakt til dit hjerte, og find ind i et roligt åndedræt.",
+    "Indånd compassion for dig selv, og udånd compassion for den anden.",
+    "Mærk efter, hvilken ratio der er hjælpsom i situationen: 1-1, 2-1, 5-1 eller 1-4."
+   ],
+   "quote": "Alle mennesker er på deres egen rejse i livet. Jeg er ikke skyld i denne persons lidelse. Jeg har heller ikke magt til at få den til at forsvinde fuldstændigt, selvom jeg ville ønske, at jeg kunne. Øjeblikke som disse er svære at være i, men jeg vil prøve at hjælpe, så godt jeg kan.",
+   "quoteLead": "Mind dig selv om disse ord, der kan give indre ro:",
+   "intention": "At opøve indre ro og balance i svære situationer og huske os selv på, at vi ikke kan kontrollere alt, men gør vores bedste.",
+   "audio": "indre balance",
+   "credit": "Udarbejdet af overlæge Lone B. Svenningsen & Helle L. Lisle"
+  },
+  {
+   "id": "intention",
+   "folder": "retning",
+   "title": "Intentionsøvelse",
+   "when": [
+    "Hver morgen"
+   ],
+   "steps": [
+    "Lav en intention for dagen: “I dag vil jeg have fokus på …”",
+    "Brug gerne værdier, du sætter højt i livet."
+   ],
+   "intention": "Bruges til at give retning for dagen og til at forankre ens liv i retning af ens værdisæt.",
+   "audio": "morgenintention",
+   "credit": "Udarbejdet af overlæge Lone B. Svenningsen & Helle L. Lisle"
+  },
+  {
+   "id": "taknemmelighed",
+   "folder": "retning",
+   "title": "Taknemmelighedsøvelse",
+   "when": [
+    "Gerne flere gange dagligt"
+   ],
+   "steps": [
+    "Bliv bevidst om én ting, du er taknemmelig for i dit liv."
+   ],
+   "intention": "Stimulerer vores opmærksomhed til at se de værdifulde ting, der er i vores liv. Øger glædesfølelsen.",
+   "credit": "Udarbejdet af overlæge Lone B. Svenningsen & Helle L. Lisle"
+  },
+  {
+   "id": "venlighed",
+   "folder": "sammen",
+   "title": "Venlighedsøvelse",
+   "when": [
+    "“On the spot”"
+   ],
+   "steps": [
+    "Tilbyd i stilhed venlighed til en fremmed.",
+    "Brug sætninger som:"
+   ],
+   "phrases": [
+    "Må du være glad.",
+    "Må du være fri for bekymring.",
+    "Må du kende til glæde og balance.",
+    "Må dine kære være trygge og raske."
+   ],
+   "intention": "At få kontakt med venlighed over for fremmede.",
+   "credit": "Udarbejdet af overlæge Lone B. Svenningsen & Helle L. Lisle"
+  },
+  {
+   "id": "fokus",
+   "folder": "sammen",
+   "title": "Fokusøvelse",
+   "when": [
+    "To personer sammen"
+   ],
+   "lead": "“Planen er, at vi sidder i stilhed sammen i 1 minut. Gerne med lukkede øjne med fokus på vejrtrækningen. Og med intentionen om at være venlige og nærværende over for hinanden.”",
+   "steps": [
+    "**Lytteren siger:** “Fortæl mig nu om en situation eller oplevelse, som du har haft inden for de sidste 24 timer, hvor du oplevede en stressende eller udfordrende følelse — og hvordan føltes det i kroppen?”"
+   ],
+   "duration": "2,5 minut",
+   "back": {
+    "title": "Fokusøvelse · side 2",
+    "steps": [
+     "“Fortæl mig nu om en situation eller oplevelse, som du har haft inden for de sidste 24 timer, hvor du følte taknemmelighed — og hvordan føltes det i kroppen?” (2,5 minut)",
+     "“Tak, fordi du delte. Planen er nu, at vi bruger 1 minut i stilhed sammen — til at forlade det, vi har delt. Gerne med lukkede øjne og med fokus på vejrtrækningen i en atmosfære af venlighed og omsorg for os selv og hinanden.”",
+     "Til slut siger vi farvel og god dag."
+    ]
+   },
+   "audio": "fokusøvelse",
+   "credit": "Udarbejdet af overlæge Lone B. Svenningsen & Helle L. Lisle"
+  }
+ ]
+}
