@@ -116,7 +116,7 @@ nav.tabs a[aria-current] svg{transform:translateY(-2px) scale(1.08)}
 .lab p{font:italic 17px/1.4 var(--serif);color:var(--mute);margin:0}
 .lab.hint p{font:15px/1.45 var(--sans)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
-.step{--c:var(--x);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px 8px;text-align:center}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px 8px;text-align:center}
 .step[data-c]{border-top:5px solid var(--c)}
 .step b{display:block;font-size:14px}
 .step output{display:block;font:600 26px/1.2 var(--serif)}
@@ -253,7 +253,7 @@ details[open].notes summary::after{transform:rotate(45deg)}
 .jitem p{margin:0;white-space:normal}
 
 /* afspiller */
-.mini{position:fixed;left:8px;right:8px;bottom:calc(var(--nav) + 8px + env(safe-area-inset-bottom));z-index:31;max-width:544px;margin:0 auto;display:grid;grid-template-columns:1fr 54px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px -12px rgba(30,20,50,.35);overflow:hidden;animation:rise .4s ease both}
+.mini{position:fixed;left:8px;right:8px;bottom:calc(var(--nav) + 8px + env(safe-area-inset-bottom));z-index:31;max-width:544px;margin:0 auto;display:grid;grid-template-columns:1fr 54px 44px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px -12px rgba(30,20,50,.35);overflow:hidden;animation:rise .4s ease both}
 .mini[hidden]{display:none}
 .mini-bar{position:absolute;left:0;right:0;top:0;height:3px;background:transparent}.mini-bar i{display:block;height:100%;width:0;background:var(--drive);transition:width .3s linear}
 .mini-open{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;border:0;background:none;padding:8px 0 8px 8px;text-align:left}
@@ -517,3 +517,24 @@ button,.track,.card,.ex-chip{transition-timing-function:var(--soft)}
 .ap-chip.on{background:var(--btn);color:var(--btnink);border-color:transparent}
 .ap-chip:active{transform:scale(.92)}
 #sh-sleep.on{background:var(--btn);color:var(--btnink)}
+
+/* ---------- luk mini-afspilleren ---------- */
+.mini-x{width:40px;height:40px;margin-right:4px;border:0;border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:background .2s var(--soft),color .2s,transform .2s var(--soft)}
+.mini-x svg{width:20px;height:20px}
+.mini-x:hover{background:color-mix(in srgb,var(--line) 70%,transparent);color:var(--ink)}
+.mini-x:active{transform:scale(.9)}
+.mini.out{animation:mini-out .32s var(--soft) both}
+@keyframes mini-out{to{opacity:0;transform:translateY(16px) scale(.98)}}
+
+/* ---------- dagens sætning toner over ---------- */
+.phrase-card{transition:opacity .45s var(--soft),filter .45s var(--soft)}
+.phrase-card.fade{opacity:0;filter:blur(4px)}
+
+/* ---------- værdikort i cirklernes egne farver ---------- */
+.step{background:linear-gradient(160deg,var(--c),var(--c2));border:0;color:#fff;box-shadow:0 10px 24px -14px var(--c2)}
+.step[data-c]{border-top:0}
+.step b{color:#fff;opacity:.95}
+.step output{color:#fff}
+.step button{background:rgba(255,255,255,.22);color:#fff}
+.step button:hover{background:rgba(255,255,255,.32)}
+.step button:focus-visible{outline:2px solid #fff;outline-offset:2px}

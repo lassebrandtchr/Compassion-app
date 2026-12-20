@@ -22,6 +22,7 @@ function build() {
     <div class="mini-bar"><i id="mini-prog"></i></div>
     <button class="mini-open" id="mini-open" aria-label="Åbn afspiller"><span id="mini-cover"></span><span class="mini-txt"><b id="mini-title"></b><small id="mini-sub"></small></span></button>
     <button class="mini-play" id="mini-play" aria-label="Afspil">${icon('play')}</button>
+    <button class="mini-x" id="mini-x" aria-label="Stop og luk afspilleren">${icon('x')}</button>
   </div>
   <section class="sheet" id="sheet" aria-hidden="true" aria-label="Afspiller" role="dialog">
     <div class="sheet-in">
@@ -52,6 +53,7 @@ function build() {
   </section>`;
   $('#mini-open').onclick = open;
   $('#mini-play').onclick = toggle;
+  $('#mini-x').onclick = dismiss;
   $('#sh-close').onclick = close;
   $('#sh-play').onclick = toggle;
   $('#sh-back').onclick = () => skip(-15);
@@ -89,6 +91,7 @@ function icon(n) {
     prev: '<path d="M18 6v12l-9-6zM6 6v12" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
     next: '<path d="M6 6v12l9-6zM18 6v12" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
     repeat: '<path d="M5 11V9.5A2.5 2.5 0 0 1 7.5 7H19l-2.5-2.5M19 13v1.5a2.5 2.5 0 0 1-2.5 2.5H5l2.5 2.5M19 7l-2.5 2.5M5 17l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    x: '<path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
   }[n];
   return `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${p}</svg>`;
@@ -130,6 +133,18 @@ function next() {
 function skip(s) { if (audio.duration) audio.currentTime = Math.max(0, Math.min(audio.duration - 0.5, audio.currentTime + s)); }
 export function open() { if (!cur) return; const s = $('#sheet'); s.classList.add('open'); s.setAttribute('aria-hidden', 'false'); document.body.classList.add('sheet-open'); $('#sh-close').focus({ preventScroll: true }); }
 export function close() { const s = $('#sheet'); s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sheet-open'); }
+// Stop lyden og fjern afspilleren helt fra skærmen. Stedet i lydfilen huskes til næste gang.
+export function dismiss() {
+  if (cur) store.setProgress(cur.id, { pos: audio.currentTime });
+  audio.pause(); close();
+  const m = $('#mini'); m.classList.add('out');
+  setTimeout(() => {
+    m.hidden = true; m.classList.remove('out'); document.body.classList.remove('has-mini');
+    cur = null; queue = []; audio.removeAttribute('src'); audio.load();
+    if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = null; }
+    dispatchEvent(new Event('playerstate'));
+  }, 320);
+}
 export const current = () => cur;
 export const isPlaying = () => !!cur && !audio.paused;
 
@@ -190,7 +205,7 @@ audio.addEventListener('ended', () => {
   state();
   toast('Godt gået. Tag et øjeblik, før du går videre.');
 });
-audio.addEventListener('error', () => { if (cur) toast('Lydfilen kunne ikke hentes. Tjek din internetforbindelse.'); state(); });
+audio.addEventListener('error', () => { if (cur && audio.getAttribute('src')) toast('Lydfilen kunne ikke hentes. Tjek din internetforbindelse.'); state(); });
 audio.addEventListener('waiting', () => $('#orb')?.classList.add('loading'));
 audio.addEventListener('playing', () => $('#orb')?.classList.remove('loading'));
 

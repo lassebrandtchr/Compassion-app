@@ -4,9 +4,9 @@ import { loadContent, allTracks, trackById, courses, courseById, refreshLocal, V
 import * as player from './player.js';
 import { KEYS, META, liveCircles, miniCircles, checkinUI, bindCheckin, reflection } from './circles.js';
 import { cardsPage } from './cards.js';
+import { PHRASES, phraseAt, msToNextChange } from './phrases.js';
 
 const view = $('#view');
-const PHRASES = ['Må jeg være venlig mod mig selv i dette øjeblik.', 'Det er svært lige nu — og det er okay at have det sådan.', 'Alle mennesker kæmper nogle gange. Jeg er ikke alene.', 'Må jeg give mig selv den omsorg, jeg har brug for.', 'Jeg gør så godt, jeg kan, med det jeg har.', 'Må jeg finde lidt ro, her hvor jeg er.', 'Må jeg acceptere det, jeg ikke kan ændre.', 'Jeg må gerne holde pause.'];
 let cleanup = [];
 const onLeave = f => cleanup.push(f);
 
@@ -104,7 +104,7 @@ function nextLesson() {
 /* ---------------- I dag ---------------- */
 function home() {
   const s = store.settings(), e = store.getDay(today()), sug = suggestion(), nl = nextLesson();
-  const phrase = s.phrase || PHRASES[parseDate(today()).getDate() % PHRASES.length];
+  const phrase = s.phrase || phraseAt();
   const vals = e ? { ...e } : { threat: 50, drive: 50, soothing: 50 };
   const lc = liveCircles('hc', vals);
   view.innerHTML = `
@@ -117,10 +117,24 @@ function home() {
   ${nl ? `<h2>Fortsæt dit forløb</h2><a class="card lesson-next" href="#/forloeb/${nl.c.id}/${nl.l.id}" data-c="${nl.c.color}"><span class="ring" style="--p:${courseProgress(nl.c)}"></span><span><small>${esc(nl.c.title)}</small><b>${esc(nl.l.title)}</b><em>${nl.l.minutes || 4} min læsning</em></span></a>` : ''}
   <h2>Et øjeblik til dig selv</h2>
   <div class="hscroll">${EXERCISES.map(x => `<a class="ex-chip" data-c="${x.c}" href="#/oevelser/${x.id}">${exIcon(x.id)}<b>${x.title}</b><small>${x.time}</small></a>`).join('')}<a class="ex-chip" data-c="drive" href="#/kort"><span class="ac-stack sm"><i></i><i></i><i></i></span><b>Action Cards</b><small>10 kort</small></a></div>
-  <blockquote class="phrase-card">${esc(phrase)}</blockquote>
+  <blockquote class="phrase-card" id="hp-phrase" aria-live="polite">${esc(phrase)}</blockquote>
   <div class="stats">${stat(store.practiceStreak(), 'dage i træk')}${stat(store.totalListenMin(), 'minutter lyttet')}${stat(store.lessonsDone(), 'lektioner')}</div>`;
   lc.mount();
   bindTracks();
+  if (!s.phrase) {
+    // Skift sætningen ved hver hele time (kl. 6–22), også mens siden står åben.
+    let tid;
+    const swap = () => {
+      const el = $('#hp-phrase'); if (!el) return;
+      const nyt = phraseAt();
+      if (el.textContent !== nyt) { el.classList.add('fade'); setTimeout(() => { el.textContent = nyt; el.classList.remove('fade'); }, 450); }
+      tid = setTimeout(swap, msToNextChange());
+    };
+    tid = setTimeout(swap, msToNextChange());
+    const vis = () => { if (!document.hidden) swap(); };
+    document.addEventListener('visibilitychange', vis);
+    onLeave(() => { clearTimeout(tid); document.removeEventListener('visibilitychange', vis); });
+  }
 }
 const stat = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
 const courseProgress = c => Math.round(c.lessons.filter(l => store.lessonState(c.id, l.id)?.done).length / c.lessons.length * 100);
