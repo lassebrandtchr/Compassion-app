@@ -26,14 +26,25 @@ const routes = [
   [/^lyt$/, listen], [/^forloeb$/, courseList], [/^forloeb\/([\w-]+)$/, coursePage], [/^forloeb\/([\w-]+)\/([\w-]+)$/, lessonPage],
   [/^oevelser$/, exercises], [/^kort$/, () => cardsPage(view, onLeave)], [/^oevelser\/([\w-]+)$/, exercise], [/^mig$/, me], [/^dagbog$/, journalPage]
 ];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let firstRoute = true;
+// Bløde sideskift: View Transitions, hvor browseren kan; ellers en blød indtoning.
 function route() {
+  if (!firstRoute && document.startViewTransition && !calm.matches && !document.hidden) {
+    document.documentElement.classList.add('vt');
+    const t = document.startViewTransition(render);
+    t.finished.finally(() => document.documentElement.classList.remove('vt'));
+  } else render();
+  firstRoute = false;
+}
+function render() {
   cleanup.forEach(f => { try { f(); } catch (e) { /* */ } }); cleanup = [];
   const path = location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
   const hit = routes.find(([re]) => re.test(path));
   const [re, fn] = hit || routes[0];
   const sec = path.split('/')[0] === 'kort' ? 'oevelser' : path.split('/')[0] || 'hjem';
   $$('nav.tabs a').forEach(a => a.dataset.sec === sec || (sec === 'dagbog' && a.dataset.sec === 'mig') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
+  view.classList.remove('enter'); if (!document.documentElement.classList.contains('vt')) { void view.offsetWidth; view.classList.add('enter'); }
   fn(...(path.match(re) || []).slice(1));
   window.scrollTo(0, 0);
   const h = view.querySelector('h1'); document.title = (h ? h.textContent + ' · ' : '') + 'Tre cirkler';

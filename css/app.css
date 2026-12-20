@@ -456,3 +456,20 @@ nav.tabs .brand,nav.tabs .side-only{display:none}
   .home-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
 }
 @media(min-width:1280px){.wrap{max-width:980px}}
+
+/* ---------- bløde sideskift ---------- */
+:root{--soft:cubic-bezier(.22,.8,.24,1)}
+#view{view-transition-name:view}
+nav.tabs{view-transition-name:tabs}
+#player-root .mini{view-transition-name:mini}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(view){animation:vt-out .22s var(--soft) both}
+::view-transition-new(view){animation:vt-in .42s var(--soft) both}
+::view-transition-group(view){animation-duration:.42s;animation-timing-function:var(--soft)}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(12px)}}
+.splash.gone svg{transform:scale(1.25);transition:transform .6s var(--soft)}
+.splash{transition:opacity .55s var(--soft) .1s,visibility .7s}
+.rise,.day,.nb,.stp.in,.mini{animation-timing-function:var(--soft)!important}
+a,button,.card,.track,.ex-chip,.pill,.chip{-webkit-tap-highlight-color:transparent}
+button,.track,.card,.ex-chip{transition-timing-function:var(--soft)}
