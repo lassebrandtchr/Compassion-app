@@ -7,7 +7,7 @@ export async function loadContent() {
   if (cache) return cache;
   const get = async p => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p); return r.json(); };
   const [med, crs, ac] = await Promise.all([get('content/meditations.json'), get('content/courses.json'), get('content/actioncards.json')]);
-  cache = { tracks: med.tracks || [], sourcePage: med.sourcePage, courses: crs.courses || [], local: [], cards: ac };
+  cache = { tracks: (med.tracks || []).filter(t => !t.unavailable), sourcePage: med.sourcePage, courses: crs.courses || [], local: [], cards: ac };
   await refreshLocal();
   return cache;
 }
