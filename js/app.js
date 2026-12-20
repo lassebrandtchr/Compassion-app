@@ -1,12 +1,18 @@
-import { $, $$, esc, md, toast, download, greeting, today, shiftDate, longDate, shortDate, dayTitle, fmtTime, pad, parseDate } from './util.js';
+import { $, $$, esc, md, toast, download, greeting, today, shiftDate, longDate, shortDate, dayTitle, fmtTime, pad, parseDate, noWidows } from './util.js';
 import * as store from './store.js';
 import { loadContent, allTracks, trackById, courses, courseById, refreshLocal, VOICES } from './content.js';
 import * as player from './player.js';
 import { KEYS, META, liveCircles, miniCircles, checkinUI, bindCheckin, reflection } from './circles.js';
 import { cardsPage } from './cards.js';
 import { PHRASES, phraseAt, msToNextChange } from './phrases.js';
+import { splash } from './brand.js';
+import { workbookPage, loadBook, bookPages } from './workbook.js';
+import { onboardingPage, onbSteps } from './onboarding.js';
 
 const view = $('#view');
+// Ingen enlige ord: bind de to sidste ord i al ny tekst sammen.
+new MutationObserver(ms => { for (const m of ms) for (const nd of m.addedNodes) if (nd.nodeType === 1) noWidows(nd); else if (nd.nodeType === 3 && nd.parentElement) noWidows(nd.parentElement); })
+  .observe(document.body, { childList: true, subtree: true });
 let cleanup = [];
 const onLeave = f => cleanup.push(f);
 
@@ -24,7 +30,8 @@ function applyTheme() { document.documentElement.dataset.text = store.settings()
 const routes = [
   [/^$/, home], [/^cirkler$/, checkin], [/^cirkler\/dage$/, history], [/^cirkler\/(\d{4}-\d{2}-\d{2})$/, checkin],
   [/^lyt$/, listen], [/^forloeb$/, courseList], [/^forloeb\/([\w-]+)$/, coursePage], [/^forloeb\/([\w-]+)\/([\w-]+)$/, lessonPage],
-  [/^oevelser$/, exercises], [/^kort$/, () => cardsPage(view, onLeave)], [/^oevelser\/([\w-]+)$/, exercise], [/^mig$/, me], [/^dagbog$/, journalPage]
+  [/^oevelser$/, exercises], [/^kort$/, () => cardsPage(view, onLeave)], [/^oevelser\/([\w-]+)$/, exercise], [/^mig$/, me], [/^dagbog$/, journalPage],
+  [/^arbejdsbog$/, () => workbookPage(view, onLeave, helpers)], [/^arbejdsbog\/(\d+)$/, i => workbookPage(view, onLeave, helpers, +i)], [/^velkommen$/, () => onboardingPage(view, onLeave)]
 ];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let firstRoute = true;
@@ -43,12 +50,13 @@ function render() {
   const path = location.hash.replace(/^#\/?/, '').replace(/\/$/, '');
   const hit = routes.find(([re]) => re.test(path));
   const [re, fn] = hit || routes[0];
-  const sec = path.split('/')[0] === 'kort' ? 'oevelser' : path.split('/')[0] || 'hjem';
+  const first = path.split('/')[0];
+  const sec = first === 'kort' ? 'oevelser' : first === 'arbejdsbog' || first === 'velkommen' ? 'forloeb' : first || 'hjem';
   $$('nav.tabs a').forEach(a => a.dataset.sec === sec || (sec === 'dagbog' && a.dataset.sec === 'mig') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   view.classList.remove('enter'); if (!document.documentElement.classList.contains('vt')) { void view.offsetWidth; view.classList.add('enter'); }
   fn(...(path.match(re) || []).slice(1));
   window.scrollTo(0, 0);
-  const h = view.querySelector('h1'); document.title = (h ? h.textContent + ' · ' : '') + 'Tre cirkler';
+  const h = view.querySelector('h1'); document.title = (h ? h.textContent + ' · ' : '') + 'Compassion';
 }
 const go = h => { if (location.hash === h) route(); else location.hash = h; };
 
@@ -75,6 +83,7 @@ function bindTracks(root = view) {
   const upd = () => $$('.track', root).forEach(el => el.classList.toggle('now', player.current()?.id === el.dataset.t));
   addEventListener('playerstate', upd); onLeave(() => removeEventListener('playerstate', upd));
 }
+const helpers = { trackRow, bindTracks, trackById };
 const voicePref = () => store.settings().voice;
 function pickVoice(list) {
   const pref = voicePref();
@@ -113,6 +122,7 @@ function home() {
     <div class="hero-c">${lc.html}</div>
     <div class="hero-t">${e ? `<b>Dagens cirkler</b><p>${KEYS.map(k => `<span class="dot c-${k}"></span>${META[k].name} ${e[k]}`).join('<br>')}</p><span class="pill">Ret dagens check-in</span>` : `<b>Hvordan har dine tre cirkler det i dag?</b><p>Et lille check-in tager under et minut.</p><span class="pill solid">Lav check-in</span>`}</div>
   </a>
+  ${ctspCards()}
   ${sug ? `<h2>Dagens forslag</h2><p class="muted">${esc(sug.why)}</p><div class="tracks">${trackRow(sug.t, [sug.t.id])}</div>` : ''}
   ${nl ? `<h2>Fortsæt dit forløb</h2><a class="card lesson-next" href="#/forloeb/${nl.c.id}/${nl.l.id}" data-c="${nl.c.color}"><span class="ring" style="--p:${courseProgress(nl.c)}"></span><span><small>${esc(nl.c.title)}</small><b>${esc(nl.l.title)}</b><em>${nl.l.minutes || 4} min læsning</em></span></a>` : ''}
   <h2>Et øjeblik til dig selv</h2>
@@ -135,6 +145,15 @@ function home() {
     document.addEventListener('visibilitychange', vis);
     onLeave(() => { clearTimeout(tid); document.removeEventListener('visibilitychange', vis); });
   }
+}
+const HEART = '<svg viewBox="0 0 480 460" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M156,287 L77,209 C26,157 37,74 100,40 C155,12 212,42 238,86 C262,46 310,17 360,31 C410,46 424,96 425,125"/><circle cx="426" cy="148" r="24"/><path d="M156,287 C188,262 248,262 270,306 C278,324 278,342 275,355"/><path d="M166,279 C118,308 114,385 190,421"/></g></svg>';
+const BOOK = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 6.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0zM13 6.5c3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+function ctspCards(heading = 'Dit CTSP-forløb', showDone = false) {
+  const o = store.onb(), w = store.wb(), n = bookPages(), on = onbSteps();
+  const op = o.done ? 100 : Math.round((o.max || 0) / (on - 1) * 100), wp = n ? Math.round((w.max || 0) / (n - 1) * 100) : 0;
+  const obCard = !o.done || showDone ? `<a class="ctsp-card card" href="#/velkommen" data-c="threat"><span class="ctsp-ic heart">${HEART}</span><span class="ctsp-t"><small>${o.done ? 'Gennemført ✓' : o.max ? 'Fortsæt, hvor du slap' : 'Start her'}</small><b>CTSP-onboarding</b><em>${o.done ? 'Se den igen når som helst' : o.max ? `Trin ${(o.step || 0) + 1} af ${on}` : 'Ca. 20 min · kolleger, myter og dine værdier'}</em></span><span class="ring" style="--p:${op}"></span></a>` : '';
+  const wbCard = `<a class="ctsp-card card" href="#/arbejdsbog" data-c="drive"><span class="ctsp-ic">${BOOK}</span><span class="ctsp-t"><small>${w.page ? 'Fortsæt læsningen' : 'Arbejdsbog'}</small><b>CTSP-arbejdsbogen</b><em>${w.page ? `Side ${w.page + 1}${n ? ` af ${n}` : ''}` : '7 sessioner · med øvelser, du kan skrive i'}</em></span><span class="ring" style="--p:${wp}"></span></a>`;
+  return `${heading ? `<h2>${heading}</h2>` : ''}<div class="ctsp">${obCard}${wbCard}</div>`;
 }
 const stat = (n, l) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`;
 const courseProgress = c => Math.round(c.lessons.filter(l => store.lessonState(c.id, l.id)?.done).length / c.lessons.length * 100);
@@ -258,7 +277,8 @@ async function listen() {
 
 /* ---------------- Forløb ---------------- */
 function courseList() {
-  view.innerHTML = `<h1>Forløb</h1><p class="muted">Korte lektioner, der guider dig trin for trin. Tag én ad gangen, i dit eget tempo.</p>
+  view.innerHTML = `<h1>Forløb</h1><p class="muted">CTSP-kurset og korte lektioner, der guider dig trin for trin. Tag én ad gangen, i dit eget tempo.</p>
+  ${ctspCards('CTSP på Esbjerg og Grindsted Sygehus', true)}<h2>Korte forløb i appen</h2>
   <div class="courses">${courses().map(c => { const p = courseProgress(c); return `<a class="course card" href="#/forloeb/${c.id}" data-c="${c.color}"><span class="course-art">${miniCircles({ threat: c.color === 'threat' ? 80 : 40, drive: c.color === 'drive' ? 80 : 45, soothing: c.color === 'soothing' ? 80 : 50 })}</span><span><b>${esc(c.title)}</b><small>${esc(c.subtitle || '')}</small><span class="cbar"><i style="width:${p}%"></i></span><em>${c.lessons.length} lektioner · ${p}% gennemført</em></span></a>`; }).join('')}</div>`;
 }
 function coursePage(cid) {
@@ -429,6 +449,7 @@ function me() {
   view.innerHTML = `<h1>Mig</h1>
   <div class="stats four">${stat(store.practiceStreak(), 'dage i træk')}${stat(store.allDays().length, 'check-ins')}${stat(store.totalListenMin(), 'min. lyttet')}${stat(store.lessonsDone(), 'lektioner')}</div>
   <a class="card row-link" href="#/dagbog"><b>Min dagbog</b><span>Noter, breve og refleksioner ›</span></a>
+  ${(store.onb().answers?.vaerdier || []).length ? `<div class="card my-vals"><b>Mine værdier</b><div>${store.onb().answers.vaerdier.map(v => `<span>${esc(v)}</span>`).join('')}</div><a href="#/velkommen" id="vals-edit">Skift i onboardingen ›</a></div>` : ''}
   <div class="card profile"><div class="pic">${s.avatar ? `<img src="${esc(s.avatar)}" alt="Dit profilbillede">` : esc((s.name || '?')[0].toUpperCase())}</div>
     <div><b>${esc(s.name || 'Din profil')}</b><p class="muted" style="margin:2px 0 10px">Billedet gemmes kun på denne enhed.</p>
     <div class="acts"><label class="ghost filebtn">${s.avatar ? 'Skift billede' : 'Tilføj billede'}<input type="file" id="av" accept="image/*"></label>${s.avatar ? '<button class="link danger" id="avx">Fjern</button>' : ''}</div></div></div>
@@ -454,6 +475,7 @@ function me() {
 Lydøvelserne er indtalt af Inge og Lone B. Svenningsen fra Videnssygehuset for Compassion, Esbjerg og Grindsted Sygehus.
 
 Appen er et refleksions- og træningsværktøj, ikke behandling. Har du det svært, så tal med din læge eller en, du stoler på. **Livslinien** har åben telefon på 70 201 201.`)}<p><a href="${esc(window.__content.sourcePage)}" target="_blank" rel="noopener">Lydfilernes kilde</a> · <a href="admin.html">For administratorer</a></p></div>`;
+  $('#vals-edit')?.addEventListener('click', () => store.setOnb({ step: onbSteps() - 4 }));
   $('#nm').addEventListener('change', e => { store.setSetting('name', e.target.value.trim()); toast('Gemt'); me(); });
   $('#ph').addEventListener('change', e => { store.setSetting('phrase', e.target.value.trim().slice(0, 140)); toast('Gemt'); });
   $('#tx').addEventListener('change', e => { store.setSetting('text', e.target.value); applyTheme(); });
@@ -476,11 +498,18 @@ function ics(time) {
 /* ---------------- start ---------------- */
 async function start() {
   applyTheme();
-  try { window.__content = await loadContent(); }
-  catch (e) { view.innerHTML = '<div class="empty"><h1>Indholdet kunne ikke hentes</h1><p>Tjek din internetforbindelse, og prøv igen.</p></div>'; return; }
-  addEventListener('hashchange', route);
-  route();
-  $('#splash')?.classList.add('gone');
+  const ready = (async () => {
+    try { window.__content = await loadContent(); }
+    catch (e) { view.innerHTML = '<div class="empty"><h1>Indholdet kunne ikke hentes</h1><p>Tjek din internetforbindelse, og prøv igen.</p></div>'; return false; }
+    await loadBook().catch(() => {}); // arbejdsbogen: så forsiden kan vise "side x af y"
+    addEventListener('hashchange', route);
+    // Første besøg: onboardingen tager imod. Man kan altid springe over (krydset øverst).
+    const o = store.onb();
+    if (!location.hash.replace(/^#\/?/, '') && !o.done && !o.skipped && store.isNew()) window.history.replaceState(null, '', '#/velkommen');
+    route();
+    return true;
+  })();
+  await splash(ready);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 start();

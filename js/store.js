@@ -4,12 +4,12 @@
 import { today, shiftDate, uid } from './util.js';
 
 const KEY = 'compassion:v1';
-const empty = () => ({ version: 1, days: {}, journal: [], listens: {}, progress: {}, favs: [], lessons: {}, cards: [], settings: { name: '', theme: 'auto', voice: 'alle' } });
+const empty = () => ({ version: 1, days: {}, journal: [], listens: {}, progress: {}, favs: [], lessons: {}, cards: [], wb: { page: 0, max: 0, answers: {} }, onb: { step: 0, max: 0, answers: {}, done: false, skipped: false }, settings: { name: '', theme: 'auto', voice: 'alle' } });
 
 let data = empty();
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
-  if (s && typeof s === 'object') data = { ...empty(), ...s, settings: { ...empty().settings, ...(s.settings || {}) } };
+  if (s && typeof s === 'object') data = { ...empty(), ...s, wb: { ...empty().wb, ...(s.wb || {}) }, onb: { ...empty().onb, ...(s.onb || {}) }, settings: { ...empty().settings, ...(s.settings || {}) } };
 } catch (e) { /* tom start */ }
 
 let saveTimer;
@@ -75,6 +75,18 @@ export const myCards = () => [...(data.cards || [])];
 export function addCard(c) { const e = { id: 'mit-' + uid(), t: Date.now(), ...c }; data.cards = [...(data.cards || []), e]; persist(); return e; }
 export function deleteCard(id) { data.cards = (data.cards || []).filter(c => c.id !== id); persist(); }
 
+/* ---------- arbejdsbogen ---------- */
+export const wb = () => data.wb;
+export function setWbPage(i) { data.wb.page = i; data.wb.max = Math.max(data.wb.max || 0, i); data.wb.t = Date.now(); persist(); }
+export const wbAnswer = id => data.wb.answers[id] || '';
+export function setWbAnswer(id, v) { if (v) data.wb.answers[id] = v; else delete data.wb.answers[id]; data.wb.t = Date.now(); persist(); }
+
+/* ---------- onboarding ---------- */
+export const onb = () => data.onb;
+export function setOnb(patch) { Object.assign(data.onb, patch, { t: Date.now() }); if (patch.step != null) data.onb.max = Math.max(data.onb.max || 0, patch.step); persist(); }
+export function setOnbAnswer(k, v) { data.onb.answers = { ...data.onb.answers, [k]: v }; data.onb.t = Date.now(); persist(); }
+export const isNew = () => !Object.keys(data.days).length && !data.journal.length && !Object.keys(data.listens).length && !Object.keys(data.lessons).length;
+
 /* ---------- indstillinger ---------- */
 export const settings = () => data.settings;
 export function setSetting(k, v) { data.settings[k] = v; persist(); }
@@ -96,6 +108,16 @@ export function importAll(text) {
   data.favs = [...new Set([...data.favs, ...(s.favs || [])])];
   const haveC = new Set((data.cards || []).map(c => c.id));
   (s.cards || []).forEach(c => { if (c && c.id && !haveC.has(c.id)) { data.cards = [...(data.cards || []), c]; n++; } });
+  // arbejdsbog og onboarding: svar flettes, de lokale vinder ved konflikt
+  if (s.wb && typeof s.wb === 'object') {
+    for (const [k, v] of Object.entries(s.wb.answers || {})) if (typeof v === 'string' && v && !data.wb.answers[k]) { data.wb.answers[k] = v; n++; }
+    data.wb.max = Math.max(data.wb.max || 0, +s.wb.max || 0);
+  }
+  if (s.onb && typeof s.onb === 'object') {
+    for (const [k, v] of Object.entries(s.onb.answers || {})) if (!(k in data.onb.answers)) { data.onb.answers[k] = v; n++; }
+    if (s.onb.done) data.onb.done = true;
+    data.onb.max = Math.max(data.onb.max || 0, +s.onb.max || 0);
+  }
   persist(); return n;
 }
 export function wipe() { data = empty(); persist(); }
