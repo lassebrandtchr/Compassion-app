@@ -184,7 +184,7 @@ function state() {
   const playing = !audio.paused;
   $('#sh-play').innerHTML = icon(playing ? 'pause' : 'play'); $('#mini-play').innerHTML = icon(playing ? 'pause' : 'play');
   $('#sh-play').setAttribute('aria-label', playing ? 'Pause' : 'Afspil'); $('#mini-play').setAttribute('aria-label', playing ? 'Pause' : 'Afspil');
-  $('#orb').classList.toggle('playing', playing); $('#mini').classList.toggle('playing', playing);
+  $('#orb').classList.toggle('playing', playing); $('#ap-cover').classList.toggle('playing', playing); $('#mini').classList.toggle('playing', playing);
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
   dispatchEvent(new Event('playerstate'));
 }
