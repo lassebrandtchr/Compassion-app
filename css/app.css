@@ -790,3 +790,23 @@ p,li,dd,blockquote,figcaption,small,.lead,.ob-flip .b,.wb-field>span,label{text-
 .wb-in-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--c2);background:color-mix(in srgb,var(--c) 16%,var(--card))}
 .wb-in small{color:var(--mute);font-weight:600;font-size:13px;white-space:nowrap}
 @media(hover:hover){.wb-in button:hover{border-color:var(--c)}}
+
+/* ---------- øvelsesbilleder ---------- */
+.cover.has-img{background:color-mix(in srgb,var(--c) 30%,var(--card))}
+.cover.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover.has-img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -14px 20px -12px color-mix(in srgb,var(--c2) 55%,transparent);pointer-events:none}
+.cover.has-img i{opacity:0;border-color:rgba(255,255,255,.85);z-index:1}
+.cover.has-img i:nth-child(1){background:rgba(255,255,255,.22)}
+.track.now .cover.has-img i,.mini.playing .cover.has-img i{opacity:.9}
+.track.now .cover.has-img img{filter:brightness(.78) saturate(1.05)}
+.track-main:has(>.cover.has-img){grid-template-columns:64px 1fr;gap:14px}
+.track-main>.cover.has-img{width:64px;height:64px;border-radius:18px;box-shadow:0 6px 16px -10px rgba(30,20,50,.45)}
+.ap-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s var(--soft),transform 1.2s var(--soft)}
+.ap-cover.img-ok .ap-img{opacity:1;transform:none}
+.ap-cover.has-img{height:auto;aspect-ratio:1}
+.ap-cover.has-img::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(10,10,14,.45)),radial-gradient(80% 80% at 50% 50%,transparent 60%,rgba(0,0,0,.18))}
+.ap-cover.has-img .orb-wrap{z-index:1;width:58%;opacity:0;transition:opacity .6s var(--soft)}
+.ap-cover.has-img .orb-wrap.playing,.ap-cover.has-img .orb-wrap.loading{opacity:1}
+.ap-cover.has-img .orb-core{inset:38%;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.55),rgba(255,255,255,.18) 60%,rgba(255,255,255,.06));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(255,255,255,.35),0 10px 30px -10px rgba(0,0,0,.4)}
+.ap-cover.has-img .orb-ring{border-color:rgba(255,255,255,.7)}
+@media(max-height:720px){.ap-cover.has-img{aspect-ratio:4/3}}

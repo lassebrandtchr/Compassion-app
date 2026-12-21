@@ -10,8 +10,11 @@ const SPEEDS = [1, 1.25, 0.8], SLEEP = [0, 15, 30, 45];
 let speedIdx = 0, shuffle = false;
 
 export const voiceColor = v => v === 'inge' ? 'soothing' : v === 'lone' ? 'drive' : 'threat';
+// Lille udgave af billedet til lister (img/ovelser/x.jpg -> img/ovelser/x-lille.jpg).
+const thumb = src => src.replace(/\.(jpe?g|png|webp)$/i, '-lille.$1');
 export function cover(t, cls = 'cover') {
-  return `<span class="${cls}" data-c="${voiceColor(t.voice)}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+  const img = t.image ? `<img src="${esc(thumb(t.image))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : '';
+  return `<span class="${cls}${t.image ? ' has-img' : ''}" data-c="${voiceColor(t.voice)}" aria-hidden="true">${img}<i></i><i></i><i></i></span>`;
 }
 const tag = t => t.local ? 'Mine lydfiler' : `${t.session ? 'Session ' + t.session + ' · ' : ''}${esc(VOICES[t.voice] ? t.speaker : t.speaker)}`;
 
@@ -28,7 +31,7 @@ function build() {
     <div class="sheet-in">
       <div class="sheet-top"><button class="icon-btn" id="sh-close" aria-label="Luk afspiller">${icon('down')}</button><span id="sh-tag"></span><button class="icon-btn" id="sh-fav" aria-label="Favorit">${icon('heart')}</button></div>
       <div class="ap" id="ap">
-        <div class="ap-cover" id="ap-cover"><div class="orb-wrap" id="orb"><div class="orb-ring r1"></div><div class="orb-ring r2"></div><div class="orb-ring r3"></div><div class="orb-core"></div></div></div>
+        <div class="ap-cover" id="ap-cover"><img class="ap-img" id="ap-img" alt="" decoding="async"><div class="orb-wrap" id="orb"><div class="orb-ring r1"></div><div class="orb-ring r2"></div><div class="orb-ring r3"></div><div class="orb-core"></div></div></div>
         <h2 class="ap-title" id="sh-title"></h2>
         <p class="ap-desc" id="sh-desc"></p>
         <div class="ap-scrub"><input type="range" id="sh-seek" min="0" max="1000" value="0" aria-label="Position i lydfilen"><div class="ap-times"><span id="sh-cur">0:00</span><span id="sh-dur">–:––</span></div></div>
@@ -156,6 +159,10 @@ function fill() {
   $('#sh-tag').innerHTML = tag(t); $('#sh-title').textContent = t.title;
   $('#sh-desc').textContent = t.description || '';
   $('#orb').dataset.c = $('#ap-cover').dataset.c = $('#sheet').dataset.c = voiceColor(t.voice);
+  const apImg = $('#ap-img'), apc = $('#ap-cover');
+  apc.classList.remove('has-img', 'img-ok');
+  if (t.image) { apc.classList.add('has-img'); apImg.onload = () => apc.classList.add('img-ok'); apImg.onerror = () => apc.classList.remove('has-img'); apImg.src = t.image; }
+  else apImg.removeAttribute('src');
   $('#sh-prev').disabled = $('#sh-next').disabled = $('#sh-shuf').disabled = queue.length < 2;
   const ap = $('#ap'); ap.classList.remove('in'); void ap.offsetWidth; ap.classList.add('in');
   $('#sh-fav').classList.toggle('on', store.isFav(t.id));
@@ -183,7 +190,7 @@ function state() {
 }
 function media() {
   if (!('mediaSession' in navigator) || !cur) return;
-  navigator.mediaSession.metadata = new MediaMetadata({ title: cur.title, artist: cur.speaker, album: 'Tre cirkler · Compassion', artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+  navigator.mediaSession.metadata = new MediaMetadata({ title: cur.title, artist: cur.speaker, album: 'Tre cirkler · Compassion', artwork: cur.image ? [{ src: thumb(cur.image), sizes: '320x320', type: 'image/jpeg' }, { src: cur.image, sizes: '1024x1024', type: 'image/jpeg' }] : [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
   const h = { play: () => audio.play(), pause: () => audio.pause(), seekbackward: () => skip(-15), seekforward: () => skip(15), previoustrack: prev, nexttrack: next };
   for (const [k, f] of Object.entries(h)) { try { navigator.mediaSession.setActionHandler(k, f); } catch (e) { /* */ } }
 }
